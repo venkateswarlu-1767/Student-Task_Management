@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Register | Task Manager{% endblock %}
+{% block content %}
+<div class="form-card">
+  <h1>Create account</h1>
+  <p class="muted">Register to start managing your tasks.</p>
+  <form method="POST">
+    <label>Username</label><input name="username" required maxlength="40" placeholder="Choose a username">
+    <label>Email</label><input type="email" name="email" required placeholder="you@example.com">
+    <label>Password</label><input type="password" name="password" required minlength="6"
+      placeholder="At least 6 characters">
+    <button class="button full" type="submit">Register</button>
+  </form>
+  <p class="muted center">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+</div>
+{% endblock %}

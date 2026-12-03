@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Add Task | Task Manager{% endblock %}
+{% block content %}
+<div class="form-card wide">
+  <h1>Add a task</h1>
+  <form method="POST">
+    <label>Task title</label><input name="title" required placeholder="e.g. Complete Web Technology assignment">
+    <label>Description</label><textarea name="description" rows="4" placeholder="Add some details..."></textarea>
+    <label>Deadline</label><input type="date" name="deadline">
+    <button class="button full" type="submit">Save Task</button>
+    <a class="cancel-link" href="{{ url_for('dashboard') }}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

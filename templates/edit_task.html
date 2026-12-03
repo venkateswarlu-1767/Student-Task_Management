@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Edit Task | Task Manager{% endblock %}
+{% block content %}
+<div class="form-card wide">
+  <h1>Edit task</h1>
+  <form method="POST">
+    <label>Task title</label><input name="title" required value="{{ task['title'] }}">
+    <label>Description</label><textarea name="description" rows="4">{{ task['description'] or '' }}</textarea>
+    <label>Deadline</label><input type="date" name="deadline" value="{{ task['deadline'] or '' }}">
+    <label>Status</label>
+    <select name="status">
+      <option value="Pending" {% if task['status']=='Pending' %}selected{% endif %}>Pending</option>
+      <option value="In Progress" {% if task['status']=='In Progress' %}selected{% endif %}>In Progress</option>
+      <option value="Completed" {% if task['status']=='Completed' %}selected{% endif %}>Completed</option>
+    </select>
+    <button class="button full" type="submit">Update Task</button>
+    <a class="cancel-link" href="{{ url_for('dashboard') }}">Cancel</a>
+  </form>
+</div>
+{% endblock %}
